@@ -33,7 +33,7 @@ public abstract class Course {
 
     public void addModule(int year, Module module){
         if(year < 1 || year > durationYears){
-            throw new IllegalArgumentException("Year is invalid (Range is 1 - 5) " + year);
+            throw new IllegalArgumentException("Year is invalid (Range is 1 - " + durationYears + ") " + year);
         }
         if(module == null){
             throw new IllegalArgumentException("Must have a valid module");
@@ -47,6 +47,23 @@ public abstract class Course {
             }
         }
         curriculum.get(year).add(module);
+    }
+
+    public List<Module> modulesFor(int year, int semester){
+        if (year < 1 || year > durationYears){
+            throw new IllegalArgumentException("Year is invalid (Range is 1 - " + durationYears + ") " + year);
+        }
+        if (semester < 1 || semester > 2){
+            throw new IllegalArgumentException("Semester is invalid (Either 1 or 2) " + semester);
+        }
+        List<Module> yearly = curriculum.getOrDefault(year, List.of());
+        ArrayList<Module> modulesPerSemester = new ArrayList<>();
+        for(Module module : yearly){
+            if(module.getSemester() == semester){
+                modulesPerSemester.add(module);
+            }
+        }
+        return modulesPerSemester;
     }
 
 }
