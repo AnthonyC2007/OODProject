@@ -1,0 +1,52 @@
+import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.ArrayList;
+public abstract class Course {
+
+    private final String code;
+    private final String name;
+    private final int durationYears;
+    private final Department department;
+    private final Map<Integer, List<Module>> curriculum = new LinkedHashMap<>();
+
+    protected Course(String code, String name, int durationYears, Department department){
+        if(code == null || code.isBlank()){
+            throw new IllegalArgumentException("A course must have a code");
+        }
+        if(name == null || name.isBlank()){
+            throw new IllegalArgumentException("A course must have a name");
+        }
+        if (durationYears < 1 || durationYears > 5){
+            throw new IllegalArgumentException("Duration outside of specific range (1 - 5) " + durationYears);
+        }
+        if(department == null){
+            throw new IllegalArgumentException("Course must belong to a department");
+        }
+        this.code = code.trim().toUpperCase();
+        this.name = name.trim();
+        this.durationYears = durationYears;
+        this.department = department;
+    }
+
+    public abstract String getLevel();
+
+    public void addModule(int year, Module module){
+        if(year < 1 || year > durationYears){
+            throw new IllegalArgumentException("Year is invalid (Range is 1 - 5) " + year);
+        }
+        if(module == null){
+            throw new IllegalArgumentException("Must have a valid module");
+        }
+        if(!curriculum.containsKey(year)){
+            curriculum.put(year, new ArrayList<>());
+        }
+        for(List<Module> modules : curriculum.values()){
+            if(modules.contains(module)){
+                throw new IllegalArgumentException("Module is already in curriculum " + module);
+            }
+        }
+        curriculum.get(year).add(module);
+    }
+
+}
