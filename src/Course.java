@@ -66,4 +66,19 @@ public abstract class Course {
         return modulesPerSemester;
     }
 
+    public String getCode(){
+        return code;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public int getDurationYears(){
+        return durationYears;
+    }
+
+    public Department getDepartment(){
+        return department;
+    }
 }
