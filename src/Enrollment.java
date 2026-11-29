@@ -52,6 +52,6 @@ public class Enrollment {
     }
 
     public List<ModuleResult> results(){
-        return results;
+        return List.copyOf(results);
     }
 }
