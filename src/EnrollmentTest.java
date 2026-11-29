@@ -45,6 +45,40 @@ public class EnrollmentTest {
             System.out.println(e.getMessage());
         }
         System.out.println(student1.hasCompleteResults()); 
+
+        System.out.println(student1.getDecision().isEmpty());
+
+        try{
+            student1.recordDecision(null);
+        }catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        try{
+            student1.recordDecision(new ProgressionDecision());
+            System.out.println(student1.getDecision().isPresent());
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        ModuleResult result3 = new ModuleResult(ms4122, Grade.A2, 1, new Faculty());
+        student1.addResult(result3);
+        System.out.println(student1.hasCompleteResults());
+
+        try{
+            student1.recordDecision(new ProgressionDecision());
+            System.out.println(student1.getDecision().isPresent());
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        try{
+            student1.addResult(null);
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+
+
     }
 
 }

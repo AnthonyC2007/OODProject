@@ -37,6 +37,9 @@ public class Enrollment {
     }
 
     public void addResult(ModuleResult result){
+        if(decision != null){
+            throw new IllegalStateException("Cannot add results when a decision has been made");
+        }
         if(result == null){
             throw new IllegalArgumentException("No results given to use");
         }
@@ -69,5 +72,19 @@ public class Enrollment {
             }
         }
         return true;
+    }
+
+    public void recordDecision(ProgressionDecision decision){
+        if(decision == null){
+            throw new IllegalArgumentException("Decision must not be null");
+        }
+        if(!hasCompleteResults()){
+            throw new IllegalStateException("Not all required modules have results for decision");
+        }
+        this.decision = decision;
+    }
+
+    public Optional<ProgressionDecision> getDecision(){
+        return Optional.ofNullable(decision);
     }
 }
