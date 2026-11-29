@@ -1,9 +1,10 @@
 public class CourseTest {
 
     public static void main(String[] args){
-        Course lm121 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department());
-        Course lm122 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department());
-        Course lm174 = new UndergraduateCourse("LM174", "AI and ML", 4, new Department());
+        
+        Course lm121 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department(), 2.00);
+        Course lm122 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department(), 2.00);
+        Course lm174 = new UndergraduateCourse("LM174", "AI and ML", 4, new Department(), 2.00);
         
         Module cs4096 = new Module("CS4096", "AI for games", 6, 1, new Faculty());
         Module cs4121 = new Module("CS4121", "Data Mining", 6, 2, new Faculty());
@@ -159,6 +160,19 @@ public class CourseTest {
         try{
             System.out.println(lm121.classifyAward(4.01));
         }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println(lm121.getMinimumQca());
+
+        try{
+            UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department(), -0.01);
+        }catch(Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department(), 4.01);
+        }catch(Exception e){
             System.out.println(e.getMessage());
         }
     }

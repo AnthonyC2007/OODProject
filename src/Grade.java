@@ -7,8 +7,7 @@ public enum Grade {
     C1(2.60, true, false, true),
     C2(2.40, true, false, true),
     C3(2.00, true, false, true),
-    D1(1.60, false, true, true), //D1 & D2 are fails however can be compensatable passes 
-    D2(1.20, false, true, true),//if QCA meets requirements (will be decided in Compensation Rule)
+    D1(1.60, false, true, true), //D1 & D2 are fails however can be compensatable passes if QCA meets requirements (will be decided in Compensation Rule)
     F(0.00, false, false, true),
     NG(0.00, false, false, true);
 

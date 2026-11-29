@@ -10,8 +10,9 @@ public abstract class Course {
     private final Department department;
     private final Map<Integer, List<Module>> curriculum = new LinkedHashMap<>();
     private final List<Enrollment> enrollments = new ArrayList<>();
+    private final double minimumQca;
 
-    protected Course(String code, String name, int durationYears, Department department){
+    protected Course(String code, String name, int durationYears, Department department, double minimumQca){
         if(code == null || code.isBlank()){
             throw new IllegalArgumentException("A course must have a code");
         }
@@ -24,10 +25,14 @@ public abstract class Course {
         if(department == null){
             throw new IllegalArgumentException("Course must belong to a department");
         }
+        if(minimumQca < 0 || minimumQca > 4.0){
+            throw new IllegalArgumentException("Minimum QCA is out of bounds (0 - 4) " + minimumQca);
+        }
         this.code = code.trim().toUpperCase();
         this.name = name.trim();
         this.durationYears = durationYears;
         this.department = department;
+        this.minimumQca = minimumQca;
     }
 
     public abstract String getLevel();
@@ -82,6 +87,10 @@ public abstract class Course {
 
     public Department getDepartment(){
         return department;
+    }
+
+    public double getMinimumQca(){
+        return minimumQca;
     }
 
     public void addEnrollment(Enrollment e){
