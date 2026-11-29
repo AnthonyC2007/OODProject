@@ -87,4 +87,33 @@ public class Enrollment {
     public Optional<ProgressionDecision> getDecision(){
         return Optional.ofNullable(decision);
     }
+
+    public Student geStudent(){
+        return student;
+    }
+
+    public String getAcademicYear(){
+        return academicYear;
+    }
+
+    public boolean isRepeat(){
+        return repeat;
+    }
+
+    public Course getCourse(){
+        return course;
+    }
+
+    public int getYearOfStudy(){
+        return yearOfStudy;
+    }
+
+    public int getSemester(){
+        return semester;
+    }
+
+    @Override
+    public String toString(){
+        return course.getCode() + " Y" + yearOfStudy + "S" + semester + " " + academicYear + (repeat ? " (repeat)" : "");      
+    }
 }
