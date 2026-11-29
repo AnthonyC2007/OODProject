@@ -99,5 +99,67 @@ public class CourseTest {
             System.out.println(e.getMessage());
         }
         System.out.println(lm121.enrollments().size());
+
+
+        try{
+            System.out.println(lm121.classifyAward(3.30));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(2.90));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(2.50));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(2.00));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(3.29));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(2.89));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(2.49));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(1.99));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(4.00));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(0.00));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(-0.01));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        try{
+            System.out.println(lm121.classifyAward(4.01));
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
     }
 }

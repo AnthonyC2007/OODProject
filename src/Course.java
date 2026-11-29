@@ -31,6 +31,7 @@ public abstract class Course {
     }
 
     public abstract String getLevel();
+    public abstract String classifyAward(double qca);
 
     public void addModule(int year, Module module){
         if(year < 1 || year > durationYears){
@@ -101,4 +102,6 @@ public abstract class Course {
     public List<Enrollment> enrollments(){
         return List.copyOf(enrollments);
     }
+
+
 }
