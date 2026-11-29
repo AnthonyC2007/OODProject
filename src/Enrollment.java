@@ -88,7 +88,7 @@ public class Enrollment {
         return Optional.ofNullable(decision);
     }
 
-    public Student geStudent(){
+    public Student getStudent(){
         return student;
     }
 

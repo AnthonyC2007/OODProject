@@ -9,6 +9,7 @@ public abstract class Course {
     private final int durationYears;
     private final Department department;
     private final Map<Integer, List<Module>> curriculum = new LinkedHashMap<>();
+    private final List<Enrollment> enrollments = new ArrayList<>();
 
     protected Course(String code, String name, int durationYears, Department department){
         if(code == null || code.isBlank()){
@@ -80,5 +81,24 @@ public abstract class Course {
 
     public Department getDepartment(){
         return department;
+    }
+
+    public void addEnrollment(Enrollment e){
+        if(e == null){
+            throw new IllegalArgumentException("Cannot add a null enrollment to the course");
+        }
+        if(e.getCourse() != this){
+            throw new IllegalArgumentException("Enrollment's course does not match this course");
+        }
+        for(Enrollment enrolled : enrollments){
+            if(e == enrolled){
+                throw new IllegalStateException("Already existing enrollment in this course.");
+            }
+        }
+        enrollments.add(e);
+    }
+
+    public List<Enrollment> enrollments(){
+        return List.copyOf(enrollments);
     }
 }
