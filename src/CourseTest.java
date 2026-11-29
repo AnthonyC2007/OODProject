@@ -2,7 +2,9 @@ public class CourseTest {
 
     public static void main(String[] args){
         Course lm121 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department());
+        Course lm122 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department());
         Course lm174 = new UndergraduateCourse("LM174", "AI and ML", 4, new Department());
+        
         Module cs4096 = new Module("CS4096", "AI for games", 6, 1, new Faculty());
         Module cs4121 = new Module("CS4121", "Data Mining", 6, 2, new Faculty());
         Module ms4031 = new Module("MS4031", "Vector Analysis", 6, 1, new Faculty());
@@ -86,11 +88,16 @@ public class CourseTest {
             System.out.println(e.getMessage());
         }
         try{
-            lm174.addEnrollment(enrollment1);
+            lm122.addEnrollment(enrollment1);
         }catch(Exception e){
             System.out.println(e.getMessage());
         }
 
-        System.out.println(lm121.enrollments());
+        try{
+            lm121.enrollments().add(enrollment1);
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+        System.out.println(lm121.enrollments().size());
     }
 }
