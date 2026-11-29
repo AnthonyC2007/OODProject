@@ -1,0 +1,57 @@
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Optional;
+public class Enrollment {
+    
+    private final Student student;
+    private final Course course;
+    private final String academicYear;
+    private final int yearOfStudy;
+    private final int semester;
+    private final boolean repeat;
+    private final List<ModuleResult> results = new ArrayList<>();
+    private ProgressionDecision decision;
+
+    public Enrollment(Student student, Course course, String academicYear, int yearOfStudy, int semester, boolean repeat){
+        if(student == null){
+            throw new IllegalArgumentException("Must have a student for enrollment");
+        }
+        if(course == null){
+            throw new IllegalArgumentException("Must have a course for enrollment");
+        }
+        if(academicYear == null || academicYear.isBlank()){
+            throw new IllegalArgumentException("Must be a part of an academicYear:");
+        }
+        if(yearOfStudy < 1 || yearOfStudy > course.getDurationYears()){
+            throw new IllegalArgumentException("Year is of study is out of bounds (1 - " + course.getDurationYears() + ") " + yearOfStudy);
+        }
+        if(semester < 1 || semester > 2){
+            throw new IllegalArgumentException("Semester must be either 1 or 2: " + semester);
+        }
+        this.student = student;
+        this.course = course;
+        this.academicYear = academicYear.trim();
+        this.yearOfStudy = yearOfStudy;
+        this.semester = semester;
+        this.repeat = repeat;
+    }
+
+    public void addResult(ModuleResult result){
+        if(result == null){
+            throw new IllegalArgumentException("No results given to use");
+        }
+        if(!course.modulesFor(yearOfStudy, semester).contains(result.getModule())){
+            throw new IllegalArgumentException(result.getModule().getCode() + " is not part of " + course.getCode() + " in year " + yearOfStudy + ", semester " + semester);
+        }
+        for(ModuleResult moduleResult : results){
+            if(moduleResult.getModule().equals(result.getModule())){
+                throw new IllegalStateException("Already existing grade for this module: " + result.getModule().getCode());
+            }
+        }
+        results.add(result);
+    }
+
+    public List<ModuleResult> results(){
+        return results;
+    }
+}
