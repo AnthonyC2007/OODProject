@@ -4,9 +4,11 @@ public class EnrollmentTest {
         Course lm121 = new UndergraduateCourse("lm121", "Computer Science", 4, new Department());
         Module cs4096 = new Module("cs4096", "Ai for games", 6, 1, new Faculty());
         Module ms4013 = new Module("cs4013","Vector Analysis", 6, 2, new Faculty());
+        Module ms4122 = new Module("cs4122", "Calculus 1", 6, 1, new Faculty());
 
         lm121.addModule(1, cs4096);
         lm121.addModule(1, ms4013);
+        lm121.addModule(1, ms4122);
 
         ModuleResult result1 = new ModuleResult(cs4096, Grade.A1, 1, new Faculty());
         ModuleResult result2 = new ModuleResult(ms4013, Grade.B3, 1, new Faculty());
@@ -42,6 +44,7 @@ public class EnrollmentTest {
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
+        System.out.println(student1.hasCompleteResults()); 
     }
 
 }

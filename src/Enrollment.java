@@ -54,4 +54,20 @@ public class Enrollment {
     public List<ModuleResult> results(){
         return List.copyOf(results);
     }
+
+    public boolean hasCompleteResults(){
+        List<Module> modules = course.modulesFor(yearOfStudy, semester);
+        for(Module module : modules){
+            boolean found = false;
+            for(ModuleResult moduleResult : results){
+                if(moduleResult.getModule().equals(module)){
+                    found = true;
+                }
+            }
+            if(!found){
+                return false;
+            }
+        }
+        return true;
+    }
 }
