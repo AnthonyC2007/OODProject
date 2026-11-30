@@ -1,0 +1,48 @@
+import java.util.List;
+/**
+ * Calculates QCA from student's grades in their modules
+ */
+public class QcaCalculator {
+    /**
+     * calculates the QCA for one period of study
+     * 
+     * @param record the student's enrollment to calculate QCA for
+     * @return the QCA. will be 0 if no results available
+     */
+    public double semesterQca(Enrollment record) {
+        double totalPoints = 0;
+        int totalCredits = 0;
+        for (ModuleResult m : record.results()) {
+            if (m.countsTowardQca()) {
+                totalPoints += m.qualityPoints();
+                totalCredits += m.getModule().getCredits();
+            }
+        }
+        if (totalCredits == 0) {
+            return 0.0;
+        }
+        return totalPoints / totalCredits;
+    }
+
+    /**
+     * calculates the QCA over all periods of study
+     * @param records the student's enrollment to calculate QCA for
+     * @return the QCA. will be 0 if no results available
+     */
+    public double overallQca(List<Enrollment> records){
+        double points = 0;
+        int credits = 0; 
+        for(Enrollment record : records){
+            for (ModuleResult m : record.results()){
+                if (m.countsTowardQca()) {
+                    points += m.qualityPoints();
+                    credits += m.getModule().getCredits();
+                }
+            }
+        }
+        if (credits == 0) {
+            return 0.0;
+        }
+        return points / credits;
+    }
+}
