@@ -4,7 +4,7 @@
  * 
  * PENDING the status has not yet been decided
  * PROGRESSING the student will progress as normal
- * PROGRESS_WITH_COMPENSATION failed with D1 or D2 but QCA is high enough
+ * PROGRESSING_WITH_COMPENSATION failed with D1 but QCA is high enough
  * REPEAT_MODULES failed one or more modules
  * REPEAT_YEAR failed too many modules or QCA is too low to compensate
  * ENROLMENT_TERMINATED student is no longer a student
