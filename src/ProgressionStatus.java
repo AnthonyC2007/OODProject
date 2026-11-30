@@ -7,7 +7,7 @@
  * PROGRESSING_WITH_COMPENSATION failed with D1 but QCA is high enough
  * REPEAT_MODULES failed one or more modules
  * REPEAT_YEAR failed too many modules or QCA is too low to compensate
- * ENROLMENT_TERMINATED student is no longer a student
+ * ENROLLMENT_TERMINATED student is no longer a student
  * 
 */
 public enum ProgressionStatus{
@@ -16,5 +16,5 @@ public enum ProgressionStatus{
     PROGRESSING_WITH_COMPENSATION, 
     REPEAT_MODULES, 
     REPEAT_YEAR, 
-    ENROLMENT_TERMINATED;
+    ENROLLMENT_TERMINATED;
 }
