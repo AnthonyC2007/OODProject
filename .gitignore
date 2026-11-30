@@ -29,3 +29,7 @@ replay_pid*
 *.iml
 out/
 .vscode/
+
+# Local build output
+build/
+docs/javadoc/
