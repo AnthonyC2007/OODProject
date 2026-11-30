@@ -1,0 +1,10 @@
+student_id,course_code,academic_year,year_of_study,semester,repeat,decision,reason
+S1005,LM121,2025/26,1,1,false,REPEAT_MODULES,Cannot compensate: CS4011 (F)
+S1001,LM121,2026/27,1,1,false,,
+S1002,LM121,2026/27,1,1,false,,
+S1003,LM121,2026/27,1,1,false,,
+S1004,LM121,2026/27,1,1,false,,
+S1005,LM121,2026/27,1,1,true,,
+S1001,LM121,2026/27,1,2,false,,
+S2001,LM904,2026/27,1,1,false,,
+S2002,LM904,2026/27,1,1,false,,

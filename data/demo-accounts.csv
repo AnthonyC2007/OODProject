@@ -1,0 +1,11 @@
+user_id,name,login,role,password,department_code
+D001,Computer Science and Information Systems,csis,DEPARTMENT,csis2026,CSIS
+F001,Jane Smith,jsmith,FACULTY,password123,CSIS
+F002,Tom Byrne,tbyrne,FACULTY,password123,CSIS
+S1001,Aoife Murphy,amurphy,STUDENT,password123,
+S1002,Ciaran Walsh,cwalsh,STUDENT,password123,
+S1003,Niamh Kelly,nkelly,STUDENT,password123,
+S1004,Sean OBrien,sobrien,STUDENT,password123,
+S1005,Emma Byrne,ebyrne,STUDENT,password123,
+S2001,Liam Doyle,ldoyle,STUDENT,password123,
+S2002,Sarah Nolan,snolan,STUDENT,password123,

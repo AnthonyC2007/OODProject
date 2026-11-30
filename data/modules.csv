@@ -1,0 +1,8 @@
+course_code,module_code,name,credits,year_of_study,semester,faculty_id
+LM121,CS4001,Programming 1,6,1,1,F001
+LM121,CS4011,Discrete Mathematics,6,1,1,F002
+LM121,CS4021,Computer Systems,6,1,1,F001
+LM121,CS4013,Object-Oriented Development,6,1,2,F001
+LM121,CS4023,Operating Systems,6,1,2,F002
+LM904,SE6001,Software Architecture,9,1,1,F001
+LM904,SE6011,Agile Methods,9,1,1,F002
