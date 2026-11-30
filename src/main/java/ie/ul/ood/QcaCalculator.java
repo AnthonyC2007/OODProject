@@ -23,7 +23,7 @@ public class QcaCalculator {
         if (totalCredits == 0) {
             return 0.0;
         }
-        return totalPoints / totalCredits;
+        return round(totalPoints / totalCredits);
     }
 
     /**
@@ -45,7 +45,7 @@ public class QcaCalculator {
         if (credits == 0) {
             return 0.0;
         }
-        return points / credits;
+        return round(points / credits);
     }
 
     /**
@@ -70,6 +70,17 @@ public class QcaCalculator {
         if(credits ==0){
             return 0.0; 
         }
-        return points/credits; 
+        return round(points/credits);
+    }
+
+    /**
+     * rounds a QCA to two decimal places, the way UL quotes QCA. Without this,
+     * adding doubles gives values like 2.4000000000000004, and a QCA that should
+     * be exactly on a threshold can land just below it
+     * @param qca the unrounded QCA
+     * @return the QCA rounded to two decimal places
+     */
+    private double round(double qca){
+        return Math.round(qca * 100) / 100.0;
     }
 }
