@@ -3,7 +3,7 @@
  * compensated. for this the student must meet minimum QCA requiremnent. 
  */
 public class CompensationRule implements ProgressionRule{
-    private QcaCalculator calculator; 
+    private final QcaCalculator calculator; 
 
     /**
      * constructor for CompensationRule
