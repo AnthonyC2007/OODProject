@@ -161,7 +161,7 @@ Undergraduate degrees and taught master's degrees use the same bands, based on c
 │   └── results.csv
 ├── docs/                          # Documentation
 │   ├── accounts-cli-csv.md        # CLI and storage guide
-│   └── ai-logs/                   # AI usage declarations
+│   ├── CRC_Cards.docx, UML_Class_Diagram.pdf, CS4013_GenAI_Declaration_Group.docx
 └── screenshots/                   # Development and test run screenshots
 ```
 
@@ -202,9 +202,9 @@ java -cp build/classes ie.ul.ood.CLI data/demo-accounts.csv
 
 | Role | Login | Password |
 |---|---|---|
-| Department | _to add_ | _to add_ |
-| Faculty | _to add_ | _to add_ |
-| Student | _to add_ | _to add_ |
+| Department (CSIS) | `csis` | `csis2026` |
+| Faculty | `jsmith` / `tbyrne` | `password123` |
+| Student | `amurphy`, `cwalsh`, `nkelly`, `sobrien`, `ebyrne`, `ldoyle`, `snolan` | `password123` |
 
 - Type `0` to log out, `q` to leave a role menu, or `:quit` at the login prompt to exit.
 
@@ -319,4 +319,4 @@ Then open `docs/javadoc/index.html` in a browser.
 ---
 
 ## 📄 Academic Integrity
-Developed as coursework for **CS4013 Object-Oriented Design**, University of Limerick. AI usage is declared in `docs/ai-logs/`.
+Developed as coursework for **CS4013 Object-Oriented Design**, University of Limerick. AI usage is declared in `docs/Group_Gen_AI_Log.docx`.
