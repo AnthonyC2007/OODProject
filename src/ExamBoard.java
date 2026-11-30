@@ -67,4 +67,60 @@ public class ExamBoard {
         }
         return true;
     }
+
+        /**
+     * decides and records each student's progression
+     */
+    public void evaluateStudents(){
+        if(!resultsComplete()){
+            throw new IllegalStateException("Not all results are in");
+        }
+        for(Enrollment e : gatherEnrollments()){
+            e.recordDecision(course.evaluateProgression(e));
+        }
+    }
+
+    /**
+     * finds students with QCA below the course minimum
+     * @return list of students below the minimum
+     */
+    public List<Student> studentsBelowMin(){
+        List<Student> below = new ArrayList<>();
+        for(Enrollment e : gatherEnrollments()){
+            if(calculator.semesterQca(e) < course.getMinimumQca()){
+                below.add(e.getStudent());
+            }
+        }
+        return below;
+    }
+
+    /**
+     * replaces a student's decision
+     * @param e the student's enrollment
+     * @param decision the new decision
+     */
+    public void overrideDecision(Enrollment e, ProgressionDecision decision){
+        if(e == null || decision == null){
+            throw new IllegalArgumentException("Missing enrollment or decision");
+        }
+        //recording again replaces the old decision
+        e.recordDecision(decision);
+    }
+
+    /**
+     * produces a string report of the board's decisions
+     * @return the report
+     */
+    public String generateReport(){
+        String report = "Exam board: "+course.getCode()+" "+year+" semester "+semester+"\n";
+        for(Enrollment e : gatherEnrollments()){
+            if(e.getDecision().isPresent()){
+                ProgressionDecision d = e.getDecision().get();
+                report += e+" -> "+d.getStatus()+": "+d.getReason()+"\n";
+            } else {
+                report += e+" -> no decision yet\n";
+            }
+        }
+        return report;
+    }
 }
