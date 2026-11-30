@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 /**
  * ProgressionDecision is a class containing a student's decision as to 
  * whether or not and how they will be progressing 

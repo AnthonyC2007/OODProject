@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 public class Module {
 
     private final String code;

@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 import java.util.List;
 /**
  * Calculates QCA from student's grades in their modules

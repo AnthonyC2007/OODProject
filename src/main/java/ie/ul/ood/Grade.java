@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 public enum Grade {
     A1(4.00, true, false, true),
     A2(3.60, true, false, true),

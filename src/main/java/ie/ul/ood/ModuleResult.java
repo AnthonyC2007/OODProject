@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 public class ModuleResult {
 
     private final Module module;

@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 /**
  * the possible outcomes an exam board can give a student
  * at the end of a study period regarding their progression
