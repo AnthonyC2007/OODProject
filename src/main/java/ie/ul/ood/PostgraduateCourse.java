@@ -3,7 +3,7 @@ package ie.ul.ood;
 /**
  * A taught postgraduate programme, such as a one-year master's degree.
  */
-public class PostgraduateCourse extends Course{
+public final class PostgraduateCourse extends Course{
 
     /**
      * Creates a postgraduate course.
