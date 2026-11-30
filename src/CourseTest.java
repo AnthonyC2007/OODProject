@@ -186,5 +186,64 @@ public class CourseTest {
             System.out.println(course.getLevel());
             System.out.println(course.classifyAward(3.30));
         }
+
+        UndergraduateCourse lm133 = new UndergraduateCourse("LM133", "Software Development", 4, new Department(), 2.0);
+        Module cs4141 = new Module("CS4141", "Introduction to programming", 6, 1, new Faculty());
+        lm133.addModule(1, cs4141);
+        Enrollment complete133 = new Enrollment(new Student(), lm133, "26/27", 1, 1, false);
+        complete133.addResult(new ModuleResult(cs4141, Grade.A2, 1, new Faculty()));
+        Enrollment incomplete133 = new Enrollment(new Student(), lm133, "26/27", 1, 1, false);
+        
+        ProgressionRule alwaysProgress = record -> new ProgressionDecision(ProgressionStatus.PROGRESSING, "test: progress");
+        ProgressionRule alwaysRepeat = record -> new ProgressionDecision(ProgressionStatus.REPEAT_YEAR, "test: repeat year");
+
+        try{
+            lm133.evaluateProgression(complete133);
+        }catch(Exception e){
+            System.out.println("no rules (expect error): " + e.getMessage());
+        }
+        try{
+            lm133.addRule(null);
+        }catch(Exception e){
+            System.out.println("null rule (expect error): " + e.getMessage());
+        }
+
+        lm133.addRule(alwaysProgress);
+        System.out.println("one PROGRESSING rule (expect PROGRESSING): " + lm133.evaluateProgression(complete133).getStatus());
+
+        try{
+            lm133.addRule(alwaysProgress);
+        }catch(Exception e){
+            System.out.println("same rule twice (expect error): " + e.getMessage());
+        }
+
+        lm133.addRule(alwaysRepeat);
+        System.out.println("PROGRESSING + REPEAT_YEAR (expect REPEAT_YEAR): " + lm133.evaluateProgression(complete133).getStatus());
+
+        UndergraduateCourse lm134 = new UndergraduateCourse("LM134", "Reversed Rules", 4, new Department(), 2.00);
+        lm134.addModule(1, cs4141);
+        Enrollment complete134 = new Enrollment(new Student(), lm134, "26/27", 1, 1, false);
+        complete134.addResult(new ModuleResult(cs4141, Grade.B1, 1, new Faculty()));
+        lm134.addRule(alwaysRepeat);
+        lm134.addRule(alwaysProgress);
+        System.out.println("REPEAT_YEAR + PROGRESSING (expect REPEAT_YEAR): " + lm134.evaluateProgression(complete134).getStatus());
+
+        System.out.println("decision recorded by Course? (expect false): " + complete133.getDecision().isPresent());
+
+        try{
+            lm133.evaluateProgression(null);
+        }catch(Exception e){
+            System.out.println("null enrollment (expect error): " + e.getMessage());
+        }
+        try{
+            lm133.evaluateProgression(complete134);
+        }catch(Exception e){
+            System.out.println("other course's enrollment (expect error): " + e.getMessage());
+        }
+        try{
+            lm133.evaluateProgression(incomplete133);
+        }catch(Exception e){
+            System.out.println("incomplete results (expect error): " + e.getMessage());
+        }
     }
 }
