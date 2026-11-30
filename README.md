@@ -21,7 +21,7 @@ javac --release 21 -d build/classes src/main/java/ie/ul/ood/*.java
 java -cp build/classes ie.ul.ood.CLI --add-department data/demo-accounts.csv
 java -cp build/classes ie.ul.ood.CLI data/demo-accounts.csv
 ```
-See [docs/accounts-cli-csv.md](docs/accounts-cli-csv.md) for the account CLI and how to connect the academic code through `CLI.AcademicServices`.
+See [docs/accounts-cli-csv.md](docs/accounts-cli-csv.md) for the account CLI and the academic adapter.
 
 ## Assumptions
 _Regulations implemented and assumptions made will be documented here._
