@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 /**
  * CompensationRule is progression rule that checks if a D1 grade can be
  * compensated. for this the student must meet minimum QCA requiremnent. 

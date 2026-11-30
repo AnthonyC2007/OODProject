@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 public class GradeTest {
 
     public static void main(String[] args){

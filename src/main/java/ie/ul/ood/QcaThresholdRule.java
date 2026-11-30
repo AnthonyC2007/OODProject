@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 /**
  * caThresholdRule is a progression rule that checks if a student's QCA for a study period
  * meets minimum QCA according to their course

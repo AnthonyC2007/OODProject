@@ -1,18 +1,20 @@
+package ie.ul.ood;
+
 import java.util.List;
 import java.util.ArrayList;
 public class CourseTest {
 
     public static void main(String[] args){
         
-        Course lm121 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department(), 2.00);
-        Course lm122 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department(), 2.00);
-        Course lm174 = new PostgraduateCourse("LM174", "AI and ML", 2, new Department(), 2.00);
+        Course lm121 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
+        Course lm122 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
+        Course lm174 = new PostgraduateCourse("LM174", "AI and ML", 2, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
         
-        Module cs4096 = new Module("CS4096", "AI for games", 6, 1, new Faculty());
-        Module cs4121 = new Module("CS4121", "Data Mining", 6, 2, new Faculty());
-        Module ms4031 = new Module("MS4031", "Vector Analysis", 6, 1, new Faculty());
-        Module ms1212 = new Module("MS1212", "Calculus 1", 6, 2, new Faculty());
-        Enrollment enrollment1 = new Enrollment(new Student(), lm121, "26/27", 1, 1, false);
+        Module cs4096 = new Module("CS4096", "AI for games", 6, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
+        Module cs4121 = new Module("CS4121", "Data Mining", 6, 2, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
+        Module ms4031 = new Module("MS4031", "Vector Analysis", 6, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
+        Module ms1212 = new Module("MS1212", "Calculus 1", 6, 2, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
+        Enrollment enrollment1 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm121, "26/27", 1, 1, false);
         
         List<Course> courses = new ArrayList<>();
         courses.add(lm121);
@@ -172,12 +174,12 @@ public class CourseTest {
         System.out.println(lm121.getMinimumQca());
 
         try{
-            UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department(), -0.01);
+            UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), -0.01);
         }catch(Exception e){
             System.out.println(e.getMessage());
         }
         try{
-            UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department(), 4.01);
+            UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 4.01);
         }catch(Exception e){
             System.out.println(e.getMessage());
         }
@@ -187,12 +189,12 @@ public class CourseTest {
             System.out.println(course.classifyAward(3.30));
         }
 
-        UndergraduateCourse lm133 = new UndergraduateCourse("LM133", "Software Development", 4, new Department(), 2.0);
-        Module cs4141 = new Module("CS4141", "Introduction to programming", 6, 1, new Faculty());
+        UndergraduateCourse lm133 = new UndergraduateCourse("LM133", "Software Development", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.0);
+        Module cs4141 = new Module("CS4141", "Introduction to programming", 6, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
         lm133.addModule(1, cs4141);
-        Enrollment complete133 = new Enrollment(new Student(), lm133, "26/27", 1, 1, false);
-        complete133.addResult(new ModuleResult(cs4141, Grade.A2, 1, new Faculty()));
-        Enrollment incomplete133 = new Enrollment(new Student(), lm133, "26/27", 1, 1, false);
+        Enrollment complete133 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm133, "26/27", 1, 1, false);
+        complete133.addResult(new ModuleResult(cs4141, Grade.A2, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
+        Enrollment incomplete133 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm133, "26/27", 1, 1, false);
         
         ProgressionRule alwaysProgress = record -> new ProgressionDecision(ProgressionStatus.PROGRESSING, "test: progress");
         ProgressionRule alwaysRepeat = record -> new ProgressionDecision(ProgressionStatus.REPEAT_YEAR, "test: repeat year");
@@ -220,10 +222,10 @@ public class CourseTest {
         lm133.addRule(alwaysRepeat);
         System.out.println("PROGRESSING + REPEAT_YEAR (expect REPEAT_YEAR): " + lm133.evaluateProgression(complete133).getStatus());
 
-        UndergraduateCourse lm134 = new UndergraduateCourse("LM134", "Reversed Rules", 4, new Department(), 2.00);
+        UndergraduateCourse lm134 = new UndergraduateCourse("LM134", "Reversed Rules", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
         lm134.addModule(1, cs4141);
-        Enrollment complete134 = new Enrollment(new Student(), lm134, "26/27", 1, 1, false);
-        complete134.addResult(new ModuleResult(cs4141, Grade.B1, 1, new Faculty()));
+        Enrollment complete134 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm134, "26/27", 1, 1, false);
+        complete134.addResult(new ModuleResult(cs4141, Grade.B1, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
         lm134.addRule(alwaysRepeat);
         lm134.addRule(alwaysProgress);
         System.out.println("REPEAT_YEAR + PROGRESSING (expect REPEAT_YEAR): " + lm134.evaluateProgression(complete134).getStatus());

@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 /**
  * interface for when a class checks something about a student's 
  * enrollment for a study period and returns a decision 

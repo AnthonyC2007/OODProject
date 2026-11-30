@@ -1,3 +1,5 @@
+package ie.ul.ood;
+
 /**
  * AllModulesPassedRule sees that every module for the given period of
  * study are passed. specific to postgraduate courses bc compensation
