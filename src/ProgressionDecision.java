@@ -21,7 +21,8 @@ public class ProgressionDecision {
             throw new IllegalArgumentException("The decision must have a reason");
         }
         this.status = status; 
-        this.reason = reason; 
+        //using .trim() to get rid of leading and trailing spaces
+        this.reason = reason.trim(); 
     }
 
     /**
