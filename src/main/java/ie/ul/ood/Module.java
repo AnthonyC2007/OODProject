@@ -101,4 +101,19 @@ public class Module {
         return "module code: " + code + " module name: " + name + " credits: " + credits + " semester: " + semester + " teacher: " + teacher; //will include a teacher variable when it exists
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Module other)) {
+            return false;
+        }
+        return code.equals(other.code);
+    }
+
+    @Override
+    public int hashCode() {
+        return code.hashCode();
+    }
 }

@@ -118,9 +118,9 @@ public class ExamBoard {
         for(Enrollment e : gatherEnrollments()){
             if(e.getDecision().isPresent()){
                 ProgressionDecision d = e.getDecision().get();
-                report += e+" -> "+d.getStatus()+": "+d.getReason()+"\n";
+                report += e.getStudent().userId() + " (" + e + ") -> " + d.getStatus() + ": " + d.getReason() + "\n";
             } else {
-                report += e+" -> no decision yet\n";
+                report += e.getStudent().userId() + " (" + e + ") -> no decision yet\n";
             }
         }
         return report;

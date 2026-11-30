@@ -3,7 +3,7 @@ package ie.ul.ood;
 /**
  * An undergraduate degree programme, such as a four-year bachelor's degree.
  */
-public class UndergraduateCourse extends Course {
+public final class UndergraduateCourse extends Course {
 
     /**
      * Creates an undergraduate course.

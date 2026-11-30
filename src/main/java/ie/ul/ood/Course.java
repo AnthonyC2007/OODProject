@@ -230,7 +230,7 @@ public abstract class Course {
      * @throws IllegalArgumentException if the rule is null
      * @throws IllegalStateException if the same rule has already been added
      */
-    protected void addRule(ProgressionRule rule) {
+    protected final void addRule(ProgressionRule rule) {
         if (rule == null) {
             throw new IllegalArgumentException("A rule cannot be null");
         }
