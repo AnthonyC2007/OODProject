@@ -161,7 +161,7 @@ Undergraduate degrees and taught master's degrees use the same bands, based on c
 │   └── results.csv
 ├── docs/                          # Documentation
 │   ├── accounts-cli-csv.md        # CLI and storage guide
-│   ├── CRC_Cards.docx, UML_Class_Diagram.pdf, CS4013_GenAI_Declaration_Group.docx
+│   ├── CRC_Cards.docx, UML_Class_Diagram.pdf, Group_Gen_AI_Log.docx
 └── screenshots/                   # Development and test run screenshots
 ```
 
