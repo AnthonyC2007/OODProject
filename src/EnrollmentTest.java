@@ -1,7 +1,7 @@
 public class EnrollmentTest {
 
     public static void main(String[] args){
-        Course lm121 = new UndergraduateCourse("lm121", "Computer Science", 4, new Department());
+        Course lm121 = new UndergraduateCourse("lm121", "Computer Science", 4, new Department(), 2.00);
         Module cs4096 = new Module("cs4096", "Ai for games", 6, 1, new Faculty());
         Module ms4013 = new Module("cs4013","Vector Analysis", 6, 2, new Faculty());
         Module ms4122 = new Module("cs4122", "Calculus 1", 6, 1, new Faculty());
@@ -80,5 +80,4 @@ public class EnrollmentTest {
 
 
     }
-
 }
