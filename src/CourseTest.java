@@ -1,10 +1,12 @@
+import java.util.List;
+import java.util.ArrayList;
 public class CourseTest {
 
     public static void main(String[] args){
         
         Course lm121 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department(), 2.00);
         Course lm122 = new UndergraduateCourse("LM121", "Computer Science", 4, new Department(), 2.00);
-        Course lm174 = new UndergraduateCourse("LM174", "AI and ML", 4, new Department(), 2.00);
+        Course lm174 = new PostgraduateCourse("LM174", "AI and ML", 2, new Department(), 2.00);
         
         Module cs4096 = new Module("CS4096", "AI for games", 6, 1, new Faculty());
         Module cs4121 = new Module("CS4121", "Data Mining", 6, 2, new Faculty());
@@ -12,6 +14,10 @@ public class CourseTest {
         Module ms1212 = new Module("MS1212", "Calculus 1", 6, 2, new Faculty());
         Enrollment enrollment1 = new Enrollment(new Student(), lm121, "26/27", 1, 1, false);
         
+        List<Course> courses = new ArrayList<>();
+        courses.add(lm121);
+        courses.add(lm174);
+
         try{
             lm121.addModule(1, cs4096);
         }catch (Exception e) {
@@ -174,6 +180,11 @@ public class CourseTest {
             UndergraduateCourse lm100 = new UndergraduateCourse("LM100", "Arts", 4, new Department(), 4.01);
         }catch(Exception e){
             System.out.println(e.getMessage());
+        }
+
+        for(Course course : courses){
+            System.out.println(course.getLevel());
+            System.out.println(course.classifyAward(3.30));
         }
     }
 }
