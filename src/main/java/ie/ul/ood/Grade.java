@@ -1,5 +1,10 @@
 package ie.ul.ood;
 
+/**
+ * The grades a student can receive in a module, from the UL Handbook of
+ * Academic Regulations 2026/27. Each grade carries its quality point value
+ * and whether it is a pass, can be compensated, and counts toward QCA.
+ */
 public enum Grade {
     A1(4.00, true, false, true),
     A2(3.60, true, false, true),
@@ -25,22 +30,51 @@ public enum Grade {
         this.countsTowardQca = countsTowardQca;
     }
 
+    /**
+     * Gets the quality points this grade is worth per credit.
+     *
+     * @return the point value, from 0.00 to 4.00
+     */
     public double points(){
         return pointValue;
     }
 
+    /**
+     * Checks whether this grade is a pass.
+     *
+     * @return true if the grade is C3 or better
+     */
     public boolean isPass(){
         return pass;
     }
 
+    /**
+     * Checks whether this failing grade can be compensated, so the module
+     * still earns credit if the student's QCA is high enough.
+     *
+     * @return true if the grade can be compensated
+     */
     public boolean canBeCompensated(){
         return compensatable;
     }
 
+    /**
+     * Checks whether this grade is included in QCA calculations.
+     *
+     * @return true if the grade counts toward QCA
+     */
     public boolean countsTowardQca(){
         return countsTowardQca;
     }
 
+    /**
+     * Converts text such as "a1" or " B2 " into a grade. Case and
+     * surrounding spaces are ignored.
+     *
+     * @param text the grade code to convert
+     * @return the matching grade
+     * @throws IllegalArgumentException if the text is null, blank or not a known grade
+     */
     public static Grade fromText(String text){
         if(text == null || text.isBlank()){
             throw new IllegalArgumentException("Grade is missing");
