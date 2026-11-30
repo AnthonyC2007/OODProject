@@ -55,7 +55,7 @@ public class EnrollmentTest {
         }
 
         try{
-            student1.recordDecision(new ProgressionDecision());
+            student1.recordDecision(new ProgressionDecision(ProgressionStatus.PROGRESSING, "passed all modules"));
             System.out.println(student1.getDecision().isPresent());
         } catch(Exception e){
             System.out.println(e.getMessage());
@@ -66,7 +66,7 @@ public class EnrollmentTest {
         System.out.println(student1.hasCompleteResults());
 
         try{
-            student1.recordDecision(new ProgressionDecision());
+            student1.recordDecision(new ProgressionDecision(ProgressionStatus.PROGRESSING_WITH_COMPENSATION, "earned D1 but QCA was high enough"));
             System.out.println(student1.getDecision().isPresent());
         } catch(Exception e){
             System.out.println(e.getMessage());
