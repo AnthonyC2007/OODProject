@@ -47,4 +47,29 @@ public class QcaCalculator {
         }
         return points / credits;
     }
+
+    /**
+     * calculates QCA for one year
+     * @param records the student's enrollments
+     * @param year the year of study for the QCA calculation
+     * @return QCA. is 0 if no results available. 
+     */
+    public double yearQca(List<Enrollment> records, int year){
+        double points = 0; 
+        int credits = 0; 
+        for(Enrollment record: records){
+            if(record.getYearOfStudy() == year){
+                for(ModuleResult m : record.results()){
+                    if(m.countsTowardQca()){
+                        points += m.qualityPoints();
+                        credits += m.getModule().getCredits(); 
+                    }
+                }
+            }
+        }
+        if(credits ==0){
+            return 0.0; 
+        }
+        return points/credits; 
+    }
 }
