@@ -1,31 +1,31 @@
-# University of Limerick — Student Records & Academic Progression System (CS4013)
+# University of Limerick Student Records & Academic Progression System (CS4013)
 
-A robust, modular Java 21 command-line student records and academic progression system designed for the University of Limerick (UL). The system manages programmes, module curricula, student registrations, grade submissions, Quality Credit Average (QCA) calculations, official academic transcripts, and Examination Board progression decisions conforming to the **UL Handbook of Academic Regulations (2026/27)**. All application data is persisted atomically in CSV format without third-party database dependencies.
+A Java 21 command-line student records and academic progression system for the University of Limerick (UL). It manages programmes, module curricula, student registrations, grade submissions, Quality Credit Average (QCA) calculations, transcripts and Examination Board progression decisions, following the **UL Handbook of Academic Regulations (2026/27)**. All data is stored in CSV files, with no third-party libraries.
 
 ---
 
 ## 👥 Team & Responsibilities
 
-Developed collaboratively by a three-person team for **CS4013 Object-Oriented Design**, with an agreed equal workload division across all project stages:
+Developed by a three-person team for **CS4013 Object-Oriented Design**, with an agreed equal workload split:
 
-| Student ID | Name | Core Responsibilities & Assigned Modules |
-|---|---|---|
-| **25483234** | **Mohammed Hirez** | **User Accounts, Authentication, Role Menus, CLI, CSV Persistence & Academic Adapter**<br>• Classes: `User`, `Student`, `Faculty`, `Department`, `Menu`, `CLI`, `CsvDatabase<T>`, `AcademicAdapter`<br>• Sub-system: User authentication, role-based access control (RBAC), interactive console session handling, thread-safe atomic CSV storage with file-level locking, and service adapter wiring. |
-| **25462024** | **Anthony Coughlan** | **Academic Programmes, Curricula, Enrolments, Grades & Transcripts**<br>• Classes: `Course` (abstract), `UndergraduateCourse`, `PostgraduateCourse`, `Module`, `Enrollment`, `ModuleResult`, `Grade` (enum), `Transcript`<br>• Sub-system: Curricula management, module validation, academic period enrolment records, grade point values and honours award classifications. |
-| **26396386** | **Arya Gypta** | **QCA Calculations, Progression Rules & Examination Board**<br>• Classes: `QcaCalculator`, `ExamBoard`, `ProgressionRule` (interface), `QcaThresholdRule`, `AllModulesPassedRule`, `CompensationRule`, `ProgressionDecision`, `ProgressionStatus` (enum)<br>• Sub-system: Semester, yearly, and cumulative QCA computation, rule-based progression evaluation, compensation checks for failing grades, and exam board reporting. |
+| Student ID | Name | Responsibilities | Classes |
+|---|---|---|---|
+| 25483234 | **Mohammed Hirez** | User accounts, authentication, role menus, CLI, CSV persistence, academic adapter | `User`, `Student`, `Faculty`, `Department`, `Menu`, `CLI`, `CsvDatabase<T>`, `AcademicAdapter` |
+| 25462024 | **Anthony Coughlan** | Programmes, curricula, enrolments, grades, transcripts, award classification | `Course` (abstract), `UndergraduateCourse`, `PostgraduateCourse`, `Module`, `Enrollment`, `ModuleResult`, `Grade` (enum), `Transcript` |
+| 26396386 | **Arya Gupta** | QCA calculation, progression rules, compensation, exam board | `QcaCalculator`, `ExamBoard`, `ProgressionRule` (interface), `QcaThresholdRule`, `AllModulesPassedRule`, `CompensationRule`, `ProgressionDecision`, `ProgressionStatus` (enum) |
 
 ### Contribution Breakdown
-As recorded in the agreed team contribution document:
-- **Design:** Mohammed (33.3%) \| Anthony (33.3%) \| Arya (33.3%)
-- **Documentation:** Mohammed (33.3%) \| Anthony (33.3%) \| Arya (33.3%)
-- **Implementation:** Mohammed (33.3%) \| Anthony (33.3%) \| Arya (33.3%)
-- **Testing:** Mohammed (33.3%) \| Anthony (33.3%) \| Arya (33.3%)
+As recorded in the team contribution document:
+- **Design:** Mohammed 33.3% | Anthony 33.3% | Arya 33.3%
+- **Documentation:** Mohammed 33.3% | Anthony 33.3% | Arya 33.3%
+- **Implementation:** Mohammed 33.3% | Anthony 33.3% | Arya 33.3%
+- **Testing:** Mohammed 33.3% | Anthony 33.3% | Arya 33.3%
 
 ---
 
 ## 🏛️ System Architecture & Object-Oriented Design
 
-The system adheres to modern Object-Oriented principles (encapsulation, abstraction, inheritance, polymorphism, and composition) with loose coupling enabled by interface-driven service contracts:
+The design uses encapsulation, abstraction, inheritance, polymorphism and composition, with interfaces keeping the layers loosely coupled:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -61,63 +61,90 @@ The system adheres to modern Object-Oriented principles (encapsulation, abstract
 ```
 
 ### Applied Design Patterns
-1. **Adapter Pattern (`AcademicAdapter`):** Decouples the presentation and menu subsystem from the internal domain models. Implements `CLI.AcademicServices` (comprising `Student.Records`, `Faculty.Records`, and `Department.Operations`), assembling domain aggregates from CSV records on demand.
-2. **Strategy / Rule Pattern (`ProgressionRule`):** Enables dynamic, extensible progression evaluation. Concrete rules (`QcaThresholdRule`, `CompensationRule`, `AllModulesPassedRule`) independently evaluate an `Enrollment` and return an immutable `ProgressionDecision`.
-3. **Template Method / Inheritance (`Course`):** Abstract `Course` encapsulates shared programme attributes, module mappings, student enrolments, honours classification, and progression orchestration. Subclasses `UndergraduateCourse` and `PostgraduateCourse` register level-specific progression rule pipelines.
-4. **Role-Based Access Control (RBAC):** `User` base class specialized into `Department`, `Faculty`, and `Student`. Each role constructs its own contextual menu and restricts commands to authorised operations.
-5. **Generic Repository Pattern (`CsvDatabase<T>`):** Type-safe file persistence supporting arbitrary record types via functional `RowCodec<T>`, atomic file replacement, process locking, and schema validation.
+1. **Adapter (`AcademicAdapter`):** decouples the menus from the domain model. It implements `CLI.AcademicServices` (`Student.Records`, `Faculty.Records`, `Department.Operations`) and builds domain objects from the CSV records.
+2. **Strategy (`ProgressionRule`):** each rule (`QcaThresholdRule`, `CompensationRule`, `AllModulesPassedRule`) evaluates an `Enrollment` independently and returns an immutable `ProgressionDecision`.
+3. **Template Method / Inheritance (`Course`):** the abstract `Course` holds shared programme data, curriculum, enrolments, award classification and progression evaluation. `UndergraduateCourse` and `PostgraduateCourse` register their own rules.
+4. **Role-based access:** `User` is specialised into `Department`, `Faculty` and `Student`, each with its own menu and allowed actions.
+5. **Generic Repository (`CsvDatabase<T>`):** type-safe CSV storage for any record type through a `RowCodec<T>`, with atomic file replacement, file locking and header validation.
 
 ---
 
-## 📜 Regulations Implemented & Academic Assumptions
+## 📜 Regulations Implemented
 
-The application models the rules defined in the **UL Handbook of Academic Regulations (2026/27)**:
+Based on the **UL Handbook of Academic Regulations (2026/27)**.
 
-### 1. Grading Scale (§1.5.1 & §2.4)
-Each grade carries a quality point multiplier per credit:
-| Grade | Quality Points | Description | Status | Compensatable? |
-|---|---|---|---|---|
-| **A1** | 4.00 | Excellent | Pass | No |
-| **A2** | 3.60 | Very Good | Pass | No |
-| **B1** | 3.20 | Good | Pass | No |
-| **B2** | 3.00 | Good | Pass | No |
-| **B3** | 2.80 | Above Average | Pass | No |
-| **C1** | 2.60 | Average | Pass | No |
-| **C2** | 2.40 | Below Average | Pass | No |
-| **C3** | 2.00 | Bare Pass | Pass | No |
-| **D1** | 1.60 | Marginal Fail | Fail | **Yes** (Subject to QCA threshold) |
-| **F** | 0.00 | Fail | Fail | No |
-| **NG** | 0.00 | No Grade (Absent / Unsubmitted) | Fail | No |
+### 1. Grading Scale (§2.5.2)
+| Grade | Quality Points | Pass? | Compensatable? |
+|---|---|---|---|
+| A1 | 4.00 | Pass | No |
+| A2 | 3.60 | Pass | No |
+| B1 | 3.20 | Pass | No |
+| B2 | 3.00 | Pass | No |
+| B3 | 2.80 | Pass | No |
+| C1 | 2.60 | Pass | No |
+| C2 | 2.40 | Pass | No |
+| C3 | 2.00 | Pass | No |
+| D1 | 1.60 | Fail | **Yes** (if QCA meets the course minimum) |
+| F | 0.00 | Fail | No |
+| NG | 0.00 | Fail | No |
 
-### 2. Quality Credit Average (QCA) (§1.5.2)
-- **Calculation:** $\text{QCA} = \frac{\sum (\text{Grade Points} \times \text{Module Credits})}{\sum \text{Module Credits}}$, rounded to 2 decimal places.
-- **Scope:** Computed for individual study periods (Semester QCA), academic years (Year QCA), and all completed study periods to date (Cumulative QCA).
-- **Default Minimum Progression QCA:** **2.00** (§1.5.3).
+### 2. Quality Credit Average (§4.3.1.2)
+- **Formula:** QCA = Σ (grade points × module credits) ÷ Σ module credits, rounded to 2 decimal places.
+- **Scope:** semester QCA (one study period), year QCA, and cumulative QCA (all study periods to date).
+- **Minimum progression QCA:** 2.00 (§1.5.3).
 
-### 3. Progression Decisions (§2.5)
-The Examination Board reviews student records at the end of each academic semester and applies programme-specific progression rules:
-- **Undergraduate Programmes:**
-  - Evaluated against `QcaThresholdRule` (cumulative QCA to date $\ge 2.00$) and `CompensationRule`.
-  - A marginal fail (`D1`) can be compensated to `PROGRESSING_WITH_COMPENSATION` if the semester QCA meets or exceeds the course minimum (2.00).
-  - Failing grades that cannot be compensated (`F`, `NG`, or `D1` with low QCA) result in `REPEAT_MODULES` or `REPEAT_YEAR`.
-- **Postgraduate Programmes:**
-  - Evaluated against `QcaThresholdRule` (cumulative QCA $\ge 2.00$) and `AllModulesPassedRule`.
-  - In accordance with taught postgraduate regulations, **compensation does not apply**. Any grade below C3 triggers a requirement to `REPEAT_MODULES`.
-- **Progression Statuses:** `PENDING`, `PROGRESSING`, `PROGRESSING_WITH_COMPENSATION`, `REPEAT_MODULES`, `REPEAT_YEAR`, `ENROLLMENT_TERMINATED`.
+### 3. Progression Decisions (§1.5.3)
+The exam board reviews one course for one academic year and semester, once all results are in. Each course runs its own rules and keeps the most severe outcome:
+- **Undergraduate:** `QcaThresholdRule` + `CompensationRule`.
+  - Cumulative QCA below 2.00 → `REPEAT_YEAR`.
+  - Any F or NG → `REPEAT_MODULES`.
+  - D1 with semester QCA ≥ 2.00 → `PROGRESSING_WITH_COMPENSATION`; otherwise `REPEAT_MODULES`.
+- **Postgraduate:** `QcaThresholdRule` + `AllModulesPassedRule`. Compensation does not apply, so any grade below C3 → `REPEAT_MODULES`.
+- **Statuses:** `PENDING`, `PROGRESSING`, `PROGRESSING_WITH_COMPENSATION`, `REPEAT_MODULES`, `REPEAT_YEAR`, `ENROLLMENT_TERMINATED`.
 
 ### 4. Honours Award Classification (§2.6.2 & §2.7.5)
-Both undergraduate degrees and taught master's degrees adhere to the standard UL honours bands based on cumulative QCA:
-| Cumulative QCA Band | Award Classification |
-|---|---|
-| **3.40 – 4.00** | First Class Honours (1.1) |
-| **3.00 – 3.39** | Second Class Honours Grade 1 (2.1) |
-| **2.60 – 2.99** | Second Class Honours Grade 2 (2.2) |
-| **2.00 – 2.59** | Third Class Honours |
-| **< 2.00** | No Award Given |
+Undergraduate degrees and taught master's degrees use the same bands, based on cumulative QCA:
 
-### 5. Multi-Period & Repeat Tracking
-- Students enrolling in the same year of study and semester more than once are recorded as a repeat period (`repeat = true`).
-- Repeated module attempts are tracked with an attempt index (`attempt = 2`), allowing historic audits and progression oversight.
+| Cumulative QCA | Award |
+|---|---|
+| 3.30 – 4.00 | First Class Honours (1.1) |
+| 2.90 – 3.29 | Second Class Honours Grade 1 (2.1) |
+| 2.50 – 2.89 | Second Class Honours Grade 2 (2.2) |
+| 2.00 – 2.49 | Third Class Honours |
+| below 2.00 | No award |
+
+### 5. Repeats
+- Registering a student for the same year of study and semester again marks the enrolment as a repeat (`repeat = true`).
+- A second result for the same module is recorded as attempt 2. Only attempts 1 and 2 are allowed.
+
+---
+
+## 📝 Assumptions
+
+**Grades and QCA**
+- D2 is not used. Following the 2026/27 handbook, D1 is the only compensatable grade.
+- Pass/fail and administrative grades (P, N, G, I, M) are not modelled, so every module counts toward QCA.
+- When no eligible results exist, `QcaCalculator` returns 0.0 rather than an empty value. Progression is only evaluated once all results are in, so 0.0 at that point means genuine fails.
+- When a module is repeated, both attempts count toward cumulative QCA.
+- Year weighting for cumulative QCA (Note 2 under §4.3.1.2) is not implemented.
+
+**Progression**
+- `QcaThresholdRule` uses cumulative QCA across this enrollment and the student's earlier enrollments on the same course, ordered by academic year, then semester.
+- `CompensationRule` checks D1 grades against the semester QCA.
+- The order of the `ProgressionStatus` values is their severity. `Course.evaluateProgression` keeps the most severe decision from its rules, so changing the enum order changes outcomes.
+- `PENDING` and `ENROLLMENT_TERMINATED` exist, but no rule produces them. `ENROLLMENT_TERMINATED` can only be set by an exam board override.
+- The handbook allows repeating a full semester, but there is no status for it. The repeat type is given by `REPEAT_MODULES` or `REPEAT_YEAR` and the decision's reason.
+- Residual QCA, annual-repeat limits and programme-specific bans on D1 (§3.7) are not implemented.
+- Courses created through the CLI use a minimum QCA of 2.00. The rule does not check that a course's minimum is between 0 and 4.
+
+**Exam board**
+- One exam board covers one course for one academic year and one semester (1 or 2).
+- Decisions are recorded straight onto each enrollment. An override replaces the existing decision.
+- `studentsBelowMin` uses semester QCA, so a student with no results counts as below the minimum.
+
+**Data**
+- Academic years must use one consistent format (e.g. `2026/27`), because study periods are ordered by comparing the academic year as text.
+- Academic data is stored next to the accounts file and written atomically to avoid corruption.
 
 ---
 
@@ -125,194 +152,102 @@ Both undergraduate degrees and taught master's degrees adhere to the standard UL
 
 ```
 .
-├── src/main/java/ie/ul/ood/       # Production Java source files & test suites
-│   ├── User.java                  # Abstract base user (ID, name, login, role, password)
-│   ├── Student.java               # Student user & contextual role actions
-│   ├── Faculty.java               # Faculty user & grade submission actions
-│   ├── Department.java            # Department admin user & curriculum/board actions
-│   ├── Menu.java                  # Dynamic interactive console menu engine
-│   ├── CLI.java                   # Application entry point, session & login loop
-│   ├── CsvDatabase.java           # Generic thread-safe CSV persistence engine
-│   ├── AcademicAdapter.java       # Adapter connecting CLI to domain & CSV models
-│   ├── Course.java                # Abstract programme model (curriculum & progression)
-│   ├── UndergraduateCourse.java   # UG programme with compensation rules
-│   ├── PostgraduateCourse.java    # PG programme with all-pass rules
-│   ├── Module.java                # Module definition (code, name, credits, teacher)
-│   ├── Grade.java                 # UL grading scale enum & point calculations
-│   ├── ModuleResult.java          # Student grade entry with attempt counter
-│   ├── Enrollment.java            # Student registration for academic study period
-│   ├── Transcript.java            # Official formatted student academic transcript
-│   ├── QcaCalculator.java         # Semester, year, and cumulative QCA calculator
-│   ├── ExamBoard.java             # Examination Board review & report generator
-│   ├── ProgressionRule.java       # Interface for progression strategy rules
-│   ├── QcaThresholdRule.java      # Enforces cumulative QCA threshold (≥ 2.00)
-│   ├── CompensationRule.java      # Evaluates compensatable D1 grades for UG
-│   ├── AllModulesPassedRule.java  # Enforces 100% pass rate for PG
-│   ├── ProgressionDecision.java   # Immutable progression outcome with rationale
-│   ├── ProgressionStatus.java     # Enum of official progression statuses
-│   └── *Test.java                 # Unit and integration test suites
-├── data/                          # CSV storage directory (accounts, courses, etc.)
-│   └── demo-accounts.csv          # Sample seed data for testing
-├── docs/                          # Project documentation
-│   ├── accounts-cli-csv.md        # Technical CLI and storage architecture guide
-│   └── ai-logs/                   # Declarations and AI interaction logs
-└── screenshots/                   # Verification run snapshots & test outputs
+├── src/main/java/ie/ul/ood/       # All Java source files and test classes (package ie.ul.ood)
+├── data/                          # CSV data with test data for the demo
+│   ├── demo-accounts.csv
+│   ├── courses.csv
+│   ├── modules.csv
+│   ├── enrollments.csv
+│   └── results.csv
+├── docs/                          # Documentation
+│   ├── accounts-cli-csv.md        # CLI and storage guide
+│   └── ai-logs/                   # AI usage declarations
+└── screenshots/                   # Development and test run screenshots
 ```
 
 ---
 
-## 💾 CSV Data Persistence & Schemas
+## 💾 CSV Data & Schemas
 
-All entities are saved in plain-text CSV format within the same directory as the accounts file, utilizing atomic file replacements (`.tmp`) and lock files (`.lock`) to prevent file corruption:
+All files sit in the same folder as the accounts file. Writes go to a temporary file (`.tmp`) that replaces the original, with a lock file (`.lock`) to prevent corruption.
 
-1. **`accounts.csv`**
-   `user_id,name,login,role,password,department_code`
-2. **`courses.csv`**
-   `course_code,name,level,duration_years,department_code`
-3. **`modules.csv`**
-   `course_code,module_code,name,credits,year_of_study,semester,faculty_id`
-4. **`enrollments.csv`**
-   `student_id,course_code,academic_year,year_of_study,semester,repeat,decision,reason`
-5. **`results.csv`**
-   `student_id,academic_year,semester,module_code,grade,attempt,faculty_id`
+| File | Columns |
+|---|---|
+| `accounts.csv` | `user_id,name,login,role,password,department_code` |
+| `courses.csv` | `course_code,name,level,duration_years,department_code` |
+| `modules.csv` | `course_code,module_code,name,credits,year_of_study,semester,faculty_id` |
+| `enrollments.csv` | `student_id,course_code,academic_year,year_of_study,semester,repeat,decision,reason` |
+| `results.csv` | `student_id,academic_year,semester,module_code,grade,attempt,faculty_id` |
 
 ---
 
-## 🚀 Quickstart & How to Run
+## 🚀 How to Run
 
 ### Prerequisites
-- Java Development Kit (**JDK 21** or later).
+- JDK 21 or later.
 
-### 1. Compilation
-From the repository root, compile all source files into the `build/classes` directory:
-# UL Student Records System (CS4013)
-
-Java command-line student records and progression management system built for the University of Limerick (CS4013 Object-Oriented Design).
-
-The system allows university departments to set up degree programmes and modules, faculty members to submit student grades, students to view their transcripts and QCA, and exam boards to evaluate student progression decisions based on UL academic regulations. All records are stored locally in CSV files.
-
-## Team and Workload Split
-
-The implementation was split equally among the three team members based on our agreed UML design:
-
-- **Mohammed Hirez (25483234)** — Users, CLI, and CSV Persistence
-  - Built user authentication, role-based menus (Department, Faculty, Student), command routing, the atomic CSV database engine, and the academic adapter connecting the CLI to the domain model.
-  - Classes: `User`, `Student`, `Faculty`, `Department`, `Menu`, `CLI`, `CsvDatabase<T>`, `AcademicAdapter`.
-
-- **Anthony Coughlan (25462024)** — Courses, Grades, and Transcripts
-  - Built course structures (Undergraduate and Postgraduate), module definitions, student enrolment records, grade points and validation, and formatted transcript generation.
-  - Classes: `Course`, `UndergraduateCourse`, `PostgraduateCourse`, `Module`, `Enrollment`, `ModuleResult`, `Grade`, `Transcript`.
-
-- **Arya Gypta (26396386)** — QCA, Progression Rules, and Exam Boards
-  - Built QCA calculation (semester, yearly, and cumulative), progression evaluation rules, undergraduate compensation logic, and exam board reports and decisions.
-  - Classes: `QcaCalculator`, `ExamBoard`, `ProgressionRule`, `QcaThresholdRule`, `AllModulesPassedRule`, `CompensationRule`, `ProgressionDecision`, `ProgressionStatus`.
-
-## Project Layout
-
-- `src/main/java/ie/ul/ood/` — All Java source files and test classes (package `ie.ul.ood`)
-- `data/` — CSV data files (`demo-accounts.csv`, `courses.csv`, `modules.csv`, `enrollments.csv`, `results.csv`)
-- `docs/` — Documentation, AI logs, and notes (`docs/accounts-cli-csv.md`, `docs/ai-logs/`)
-- `screenshots/` — Development and test run screenshots
-
-## How the System Works
-
-The application operates through three distinct user roles:
-
-1. **Department:**
-   - Adds student accounts.
-   - Creates undergraduate or postgraduate courses.
-   - Adds modules to a course curriculum and assigns a faculty teacher.
-   - Registers students for a specific study period (year and semester).
-   - Convenes and runs the Examination Board once grades are submitted.
-
-2. **Faculty:**
-   - Views modules currently assigned to them to teach.
-   - Submits grades for registered students on their assigned modules.
-   - Views transcripts for students enrolled in their modules.
-
-3. **Student:**
-   - Views their official formatted transcript with full history and decisions.
-   - Checks their current semester QCA.
-   - Checks their cumulative QCA and honours award classification.
-
-4. **Exam Board & Progression Decisions:**
-   - Runs at the end of a study period when all results are complete.
-   - Evaluates each student using the course's progression rules:
-     - Minimum QCA required to progress is 2.00.
-     - **Undergraduate:** A student who passes all modules progresses as normal (`PROGRESSING`). If they receive a `D1` grade, it can be compensated if their semester QCA is at least 2.00 (`PROGRESSING_WITH_COMPENSATION`). Non-compensatable fails require `REPEAT_MODULES` or `REPEAT_YEAR`.
-     - **Postgraduate:** All modules must be passed (`C3` or higher); compensation does not apply.
-
-## How to Run
-
-### 1. Compile the Project
+### 1. Compile
 From the repository root:
 ```sh
 mkdir -p build/classes
 javac --release 21 -d build/classes src/main/java/ie/ul/ood/*.java
 ```
 
-### 2. Initializing Accounts
-Before the interactive CLI can start, provision at least one Department administrator account:
-```sh
-java -cp build/classes ie.ul.ood.CLI --add-department data/demo-accounts.csv
-```
-*Prompts: Department code (e.g. `CSIS`), Name, User ID, Login username, and Initial password (min 8 chars).*
-
-Provision a Faculty lecturer account:
-```sh
-java -cp build/classes ie.ul.ood.CLI --add-faculty data/demo-accounts.csv
-```
-*Prompts: Department code (`CSIS`), Name, User ID (e.g. `fac01`), Login username (`jsmith`), and Initial password.*
-
-### 3. Launching the System
-Launch the interactive command-line application:
+### 2. Run with the demo data
 ```sh
 java -cp build/classes ie.ul.ood.CLI data/demo-accounts.csv
 ```
-- Sign in using your registered username and password.
-- Type `0` to log out of a session.
-- Type `q` to quit the menu or `:quit` at the login prompt to exit the program.
+
+**Demo logins**
+
+| Role | Login | Password |
+|---|---|---|
+| Department | _to add_ | _to add_ |
+| Faculty | _to add_ | _to add_ |
+| Student | _to add_ | _to add_ |
+
+- Type `0` to log out, `q` to leave a role menu, or `:quit` at the login prompt to exit.
+
+### 3. Starting from empty data (optional)
+To create staff accounts yourself:
+```sh
+java -cp build/classes ie.ul.ood.CLI --add-department data/demo-accounts.csv
+java -cp build/classes ie.ul.ood.CLI --add-faculty data/demo-accounts.csv
+```
+You'll be asked for a department code, name, user ID, login and a password of at least 8 characters.
 
 ---
 
-## 🖥️ End-to-End Walkthrough Demonstration
+## 🖥️ End-to-End Walkthrough
 
-To demonstrate the full lifecycle of an academic period across all three user roles:
+### Step 1: Department setup
+1. Log in as the **Department** account.
+2. **1. Add a student account**: ID `25483234`, Name `Mohammed Hirez`, Login `mhirez`, Password `password123`.
+3. **2. Add a course**: Code `LM121`, Name `Computer Systems`, Level `UG`, Duration `4`.
+4. **3. Add a module to a course**: Course `LM121`, Module `CS4013`, Name `Object-Oriented Development`, Credits `6`, Year `1`, Semester `1`, Faculty ID `fac01`.
+5. **4. Register a student for a study period**: Student `25483234`, Course `LM121`, Academic Year `2026/27`, Year of Study `1`, Semester `1`.
+6. **0. Log out**.
 
-### Step 1: Department Administrator Setup
-1. Log in with the **Department** account.
-2. Select **`1. Add a student account`**:
-   - ID: `25483234`, Name: `Mohammed Hirez`, Login: `mhirez`, Password: `password123`.
-3. Select **`2. Add a course`**:
-   - Code: `LM121`, Name: `Computer Systems`, Level: `UG`, Duration: `4`.
-4. Select **`3. Add a module to a course`**:
-   - Course: `LM121`, Module: `CS4013`, Name: `Object-Oriented Development`, Credits: `6`, Year: `1`, Semester: `1`, Faculty ID: `fac01`.
-5. Select **`4. Register a student for a study period`**:
-   - Student ID: `25483234`, Course: `LM121`, Academic Year: `2026/27`, Year of Study: `1`, Semester: `1`.
-6. Select **`0. Log out`**.
+### Step 2: Faculty grade submission
+1. Log in as the **Faculty** account (`jsmith`).
+2. **1. List my assigned modules**: `CS4013` is listed.
+3. **2. Submit a module result**: Student `25483234`, Academic Year `2026/27`, Semester `1`, Module `CS4013`, Grade `A1`.
+4. **3. View a student transcript**: shows the provisional result.
+5. **0. Log out**.
 
-### Step 2: Faculty Grade Submission
-1. Log in with the **Faculty** account (`jsmith`).
-2. Select **`1. List my assigned modules`** $\rightarrow$ verifies `CS4013` is listed.
-3. Select **`2. Submit a module result`**:
-   - Student ID: `25483234`, Academic Year: `2026/27`, Semester: `1`, Module: `CS4013`, Grade: `A1`.
-4. Select **`3. View a student transcript`** $\rightarrow$ shows the student's provisional results.
-5. Select **`0. Log out`**.
-
-### Step 3: Convening the Examination Board
-1. Log in with the **Department** account.
-2. Select **`5. Run an exam board`**:
-   - Course: `LM121`, Academic Year: `2026/27`, Semester: `1`.
-3. The board automatically checks result completeness, evaluates progression rules, records decisions into `enrollments.csv`, and outputs an audit report:
+### Step 3: Exam board
+1. Log in as the **Department** account.
+2. **5. Run an exam board**: Course `LM121`, Academic Year `2026/27`, Semester `1`.
+3. The board checks every result is in, applies the progression rules, saves the decisions to `enrollments.csv` and prints a report:
    ```text
    Exam board: LM121 2026/27 semester 1
-   LM121 Y1S1 2026/27 -> PROGRESSING: Cumulative QCA 4.0 meets the minimum of 2.0
+   25483234 (LM121 Y1S1 2026/27) -> PROGRESSING: Cumulative QCA 4.0 meets the minimum of 2.0
    ```
-4. Select **`0. Log out`**.
+4. **0. Log out**.
 
-### Step 4: Student Transcript & QCA Review
-1. Log in with the **Student** account (`mhirez`).
-2. Select **`1. View my transcript`**:
+### Step 4: Student transcript
+1. Log in as the **Student** account (`mhirez`).
+2. **1. View my transcript**:
    ```text
    Transcript generated 2026-11-30
    LM121 Y1S1 2026/27
@@ -323,40 +258,14 @@ To demonstrate the full lifecycle of an academic period across all three user ro
    Overall QCA: 4.00
    Award classification (QCA to date): First class honours (1.1)
    ```
-3. Select **`2. View current semester QCA`** $\rightarrow$ displays `QCA 4.00`.
-4. Select **`3. View cumulative QCA`** $\rightarrow$ displays `QCA 4.00`.
-5. Select **`0. Log out`**, then enter **`:quit`** to exit.
+3. **2. View current semester QCA** and **3. View cumulative QCA**: both show `QCA 4.00`.
+4. **0. Log out**, then `:quit`.
 
 ---
 
-## 🧪 Verification & Test Suites
+## 🧪 Tests
 
-The codebase includes comprehensive unit and integration test suites covering domain rules, edge cases, and boundary constraints. Run the test classes using Java:
-
-```sh
-# Run all test suites
-### 2. Set Up Accounts
-If starting fresh or adding new demo accounts, provision initial staff accounts:
-```sh
-# Add a department account (e.g. CSIS)
-java -cp build/classes ie.ul.ood.CLI --add-department data/demo-accounts.csv
-
-# Add a faculty member (assigned to that department)
-java -cp build/classes ie.ul.ood.CLI --add-faculty data/demo-accounts.csv
-```
-
-### 3. Run the CLI
-Start the interactive application:
-```sh
-java -cp build/classes ie.ul.ood.CLI data/demo-accounts.csv
-```
-- Sign in with your username and password.
-- Type `0` to log out of the current role.
-- Type `q` to return from a menu, or `:quit` at the login prompt to exit.
-
-## Running Tests
-
-Each subsystem includes a standalone test class with a `main` method to verify functionality:
+Each test class has a `main` method and prints expected vs actual results. After compiling:
 
 ```sh
 java -cp build/classes ie.ul.ood.GradeTest
@@ -365,49 +274,49 @@ java -cp build/classes ie.ul.ood.ModuleResultTest
 java -cp build/classes ie.ul.ood.EnrollmentTest
 java -cp build/classes ie.ul.ood.CourseTest
 java -cp build/classes ie.ul.ood.TranscriptTest
+java -cp build/classes ie.ul.ood.QcaCalculatorTest
+java -cp build/classes ie.ul.ood.ProgressionDecisionTest
+java -cp build/classes ie.ul.ood.RulesTest
+java -cp build/classes ie.ul.ood.ExamBoardTest
 ```
 
-### Test Coverage Highlights
-- **`GradeTest`:** Validates quality points, pass/fail thresholds, compensatability flags, and case-insensitive string parsing (`fromText`).
-- **`ModuleTest`:** Tests credit constraints (1–30), semester boundaries (1 or 2), mandatory teacher assignment, and non-empty name validations.
-- **`ModuleResultTest`:** Validates attempt counting (1 or 2), faculty authorization checks, and point computations.
-- **`EnrollmentTest`:** Verifies curriculum membership, prevention of duplicate module results, unmodifiable result collections, and result-locking post exam board decision.
-- **`CourseTest`:** Validates curriculum year/semester bounds, prevents duplicate modules, verifies progression rule pipelines for UG vs. PG, and checks honours classification bands.
-- **`TranscriptTest`:** Validates chronological period sorting, period QCA, cumulative QCA, defensive copying of enrollment lists, and formatted CLI output.
+| Test class | What it checks |
+|---|---|
+| `GradeTest` | Quality points, pass/fail, compensatable flags, case-insensitive `fromText` |
+| `ModuleTest` | Credit limits (1–30), semester (1 or 2), required teacher, non-empty names |
+| `ModuleResultTest` | Attempt numbers (1 or 2), faculty checks, point calculation |
+| `EnrollmentTest` | Curriculum membership, no duplicate results, unmodifiable result lists, results locked after a decision |
+| `CourseTest` | Curriculum bounds, no duplicate modules, UG vs PG rule pipelines, award bands |
+| `TranscriptTest` | Period ordering, period and cumulative QCA, defensive copies, CLI output |
+| `QcaCalculatorTest` | Semester, year and overall QCA against hand-calculated values; no results and empty lists return 0.0 |
+| `ProgressionDecisionTest` | Getters, and rejection of a null status or blank reason |
+| `RulesTest` | Each rule's outcome: passing, low QCA, D1 with high and low QCA, F, null calculator |
+| `ExamBoardTest` | Invalid semester, gathering enrollments, refusing to run with incomplete results, students below minimum, report, override |
 
 ---
 
-## 📖 Generating Javadoc Documentation
-
-Generate standard HTML API documentation for all public and protected interfaces:
+## 📖 Javadoc
 
 ```sh
 javadoc --release 21 -Xdoclint:none -d docs/javadoc src/main/java/ie/ul/ood/*.java
 ```
-Once generated, open `docs/javadoc/index.html` in any web browser.
+Then open `docs/javadoc/index.html` in a browser.
 
 ---
 
-## 📅 Team Meetings Summary
+## 📅 Team Meetings
 
-| Date | Type | Duration | Attendance | Key Objectives & Outcomes |
+| Date | Type | Duration | Attendance | Outcomes |
 |---|---|---|---|---|
-| **2026-11-16** | In person | 2 hours | Mohammed, Anthony, Arya | Reviewed project brief, defined system scope, established Git workflow and communication channels. |
-| **2026-11-18** | Online | 2 hours | Mohammed, Anthony, Arya | Researched UL Academic Regulations: grading schemes, QCA formulas, progression rules, and transcript formats. |
-| **2026-11-20** | Online | 2 hours | Mohammed, Anthony, Arya | Formulated Class-Responsibility-Collaboration (CRC) cards and partitioned domain responsibilities. |
-| **2026-11-22** | Online | 1h 30m | Mohammed, Anthony, Arya | Drafted UML class diagrams: attribute typings, method signatures, inheritance hierarchies, and associations. |
-| **2026-11-24** | In person | 2 hours | Mohammed, Anthony, Arya | Finalized UML diagrams and formally partitioned class implementation into three distinct modules. |
-| **2026-11-26** | Online | 2 hours | Mohammed, Anthony, Arya | Independent implementation phase: constructed core classes and unit tests on feature branches. |
-| **2026-11-28** | Online | 1h 30m | Mohammed, Anthony, Arya | Integration review: consolidated code into `ie.ul.ood` package, refined adapter interfaces, and verified builds. |
+| 2026-11-16 | In person | 2 hours | Mohammed, Anthony, Arya | Reviewed the brief, defined scope, set up the Git workflow and communication channels. |
+| 2026-11-18 | Online | 2 hours | Mohammed, Anthony, Arya | Researched UL regulations: grading, QCA, progression rules, transcript format. |
+| 2026-11-20 | Online | 2 hours | Mohammed, Anthony, Arya | Wrote CRC cards and divided responsibilities. |
+| 2026-11-22 | Online | 1h 30m | Mohammed, Anthony, Arya | Drafted the UML class diagram: attributes, methods, inheritance and associations. |
+| 2026-11-24 | In person | 2 hours | Mohammed, Anthony, Arya | Finalised the UML and split class implementation into three parts. |
+| 2026-11-26 | Online | 2 hours | Mohammed, Anthony, Arya | Implementation: core classes and tests on feature branches. |
+| 2026-11-28 | Online | 1h 30m | Mohammed, Anthony, Arya | Integration: merged code into the `ie.ul.ood` package, refined adapter interfaces, verified builds. |
 
 ---
 
-## 📄 License & Academic Integrity
-Developed as coursework for **CS4013 Object-Oriented Design**, University of Limerick. Strictly for educational evaluation purposes.
-## Assumptions and Regulations
-
-- **Regulations Source:** Based on the University of Limerick Handbook of Academic Regulations (2026/27).
-- **Minimum QCA:** The default minimum cumulative QCA for normal progression is 2.00.
-- **Compensation:** Allowed only in undergraduate programmes for `D1` grades where semester QCA is $\ge$ 2.00. Postgraduate programmes require passing grades in all modules.
-- **Repeat Tracking:** Registering for the same year and semester more than once marks the enrolment as a repeat. Re-taking a module records the result as attempt 2.
-- **Data Persistence:** Academic data is stored in CSV files in the same directory as the accounts file, written atomically to avoid corruption.
+## 📄 Academic Integrity
+Developed as coursework for **CS4013 Object-Oriented Design**, University of Limerick. AI usage is declared in `docs/ai-logs/`.
