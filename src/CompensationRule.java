@@ -1,6 +1,15 @@
+/**
+ * CompensationRule is progression rule that checks if a D1 grade can be
+ * compensated. for this the student must meet minimum QCA requiremnent. 
+ */
 public class CompensationRule implements ProgressionRule{
     private QcaCalculator calculator; 
 
+    /**
+     * constructor for CompensationRule
+     * @param calculator works out the QCA
+     * @throws IllegalArgumentException if calculator is null
+     */
     public CompensationRule(QcaCalculator calculator){
         if(calculator == null){
             throw new IllegalArgumentException("Rule is missing QCA calculator");
@@ -8,6 +17,12 @@ public class CompensationRule implements ProgressionRule{
         this.calculator=calculator;
     }
 
+    /** 
+     * checks failed modules and whether any D1 grades can me compensated
+     * @param record the student's enrollment to evaluate
+     * @return PROGRESSING if nothing is failed. if QCA is high enough, then 
+     * PROGRESSING_WITH_COMPENSATION if only D1s. otherwise it's REPEAT_MODULES.
+     */
     @Override 
     public ProgressionDecision evaluate(Enrollment record){
         String comp = "";
