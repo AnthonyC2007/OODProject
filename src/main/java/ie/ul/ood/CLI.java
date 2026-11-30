@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.ServiceLoader;
 
 /** Runs the account session and dispatches commands to the user's menu. */
 public final class CLI {
@@ -203,13 +202,14 @@ public final class CLI {
             return;
         }
 
-        AcademicServices services = ServiceLoader.load(AcademicServices.class).findFirst().orElse(null);
         Console console = System.console();
         Reader input = console == null ? new InputStreamReader(System.in, StandardCharsets.UTF_8) : console.reader();
         PrintWriter output = console == null ? new PrintWriter(System.out, true, StandardCharsets.UTF_8)
                 : console.writer();
         try {
-            CsvDatabase<User> accounts = openAccounts(Path.of(args[args.length - 1]), services);
+            Path file = Path.of(args[args.length - 1]);
+            AcademicServices services = new AcademicAdapter(file);
+            CsvDatabase<User> accounts = openAccounts(file, services);
             CLI cli = new CLI(input, output, accounts, console);
             if (staffRole == null) {
                 cli.run();

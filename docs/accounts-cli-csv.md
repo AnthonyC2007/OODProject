@@ -27,25 +27,18 @@ javadoc --release 21 -Xdoclint:all -Werror -notimestamp \
   -d docs/javadoc src/main/java/ie/ul/ood/*.java
 ~~~
 
-## Connect the academic code
+## Academic adapter
 
-Implement `CLI.AcademicServices` using the team’s course, enrolment, transcript, QCA and exam board code. The interface combines three role-specific contracts.
+`AcademicAdapter` implements `CLI.AcademicServices` with the team’s `Course`, `Module`, `Enrollment`, `ModuleResult`, `Transcript`, `QcaCalculator` and `ExamBoard` classes. `CLI.main` creates it, so every role menu works without extra setup.
 
-| Contract | Integration |
+| Contract | What the adapter does |
 | --- | --- |
-| `Student.Records` | Produce a transcript and return current and cumulative QCA for the signed-in student ID. Use `OptionalDouble.empty()` when there is no QCA. |
-| `Faculty.Records` | List assigned module codes, submit a grade for a student’s study period, and produce authorised faculty transcript views. Recheck assignment and permissions when writing a result. |
-| `Department.Operations` | Add courses and modules, register students and run exam boards for the supplied department code. Validate department ownership, enrolment and progression rules in the academic services. |
+| `Student.Records` | Builds the student’s `Transcript`. Current QCA is the latest study period; cumulative QCA covers every period. |
+| `Faculty.Records` | Lists the modules assigned to the lecturer. A grade is saved only if the lecturer teaches that module in the student’s registered period and no exam-board decision exists yet. A lecturer can view transcripts only for students on their modules. |
+| `Department.Operations` | Adds courses (UG or PG, minimum QCA 2.00) and modules, registers students, and runs the exam board. A department can change only its own courses. A second registration for the same year of study and semester is marked as a repeat, and a second result for a module is recorded as attempt 2. |
 
-Give the adapter to the application at startup.
+The academic data is saved next to the accounts file: `courses.csv`, `modules.csv`, `enrollments.csv` (including exam-board decisions) and `results.csv`.
 
-~~~java
-CsvDatabase<User> accounts = CLI.openAccounts(Path.of("data/demo-accounts.csv"), academicServices);
-new CLI(inputReader, outputWriter, accounts).run();
-~~~
-
-For launching through `CLI.main`, an adapter can also be registered with Java’s `ServiceLoader` using `META-INF/services/ie.ul.ood.CLI$AcademicServices` and its fully qualified class name.
-
-Without an academic adapter, the CLI can provision accounts, authenticate users and switch role menus. Academic commands report that the services are disconnected. Student account creation and student enrolment are separate department actions.
+Typical order: department adds a student account, a course, its modules and the registration; faculty submit every grade for the period; the department runs the exam board; the student views the transcript and QCA.
 
 `CsvDatabase.open(...)` also works for other record types. Supply your own header, stable ID accessor and `RowCodec<T>` for reading and writing the fields.
