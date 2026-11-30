@@ -189,7 +189,12 @@ public class CourseTest {
             System.out.println(course.classifyAward(3.30));
         }
 
-        UndergraduateCourse lm133 = new UndergraduateCourse("LM133", "Software Development", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.0);
+        Course lm133 = new Course("LM133", "Software Development", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.0){
+            @Override
+            public String getLevel(){
+                return "Test";
+            }
+        };
         Module cs4141 = new Module("CS4141", "Introduction to programming", 6, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
         lm133.addModule(1, cs4141);
         Enrollment complete133 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm133, "26/27", 1, 1, false);
@@ -222,7 +227,12 @@ public class CourseTest {
         lm133.addRule(alwaysRepeat);
         System.out.println("PROGRESSING + REPEAT_YEAR (expect REPEAT_YEAR): " + lm133.evaluateProgression(complete133).getStatus());
 
-        UndergraduateCourse lm134 = new UndergraduateCourse("LM134", "Reversed Rules", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
+        Course lm134 = new Course("LM134", "Reversed Rules", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00){
+            @Override
+            public String getLevel(){
+                return "Test";
+            }
+        };
         lm134.addModule(1, cs4141);
         Enrollment complete134 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm134, "26/27", 1, 1, false);
         complete134.addResult(new ModuleResult(cs4141, Grade.B1, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
@@ -247,5 +257,21 @@ public class CourseTest {
         }catch(Exception e){
             System.out.println("incomplete results (expect error): " + e.getMessage());
         }
+
+        Course lm135 = new UndergraduateCourse("LM135", "Real Rules UG", 4, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
+        Course lm136 = new PostgraduateCourse("LM136", "Real Rules PG", 1, new Department("D001", "Computer Science", "csdept", "password123", "CS", null, null), 2.00);
+        Module cs4142 = new Module("CS4142", "Data Structures", 6, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null));
+        lm135.addModule(1, cs4141);
+        lm135.addModule(1, cs4142);
+        lm136.addModule(1, cs4141);
+        lm136.addModule(1, cs4142);
+        Enrollment ugWithD1 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm135, "26/27", 1, 1, false);
+        ugWithD1.addResult(new ModuleResult(cs4141, Grade.B1, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
+        ugWithD1.addResult(new ModuleResult(cs4142, Grade.D1, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
+        Enrollment pgWithD1 = new Enrollment(new Student("S001", "Test Student", "student", "password123", null), lm136, "26/27", 1, 1, false);
+        pgWithD1.addResult(new ModuleResult(cs4141, Grade.B1, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
+        pgWithD1.addResult(new ModuleResult(cs4142, Grade.D1, 1, new Faculty("F001", "Test Lecturer", "lecturer", "password123", "CS", null)));
+        System.out.println("undergraduate B1 + D1 (expect PROGRESSING_WITH_COMPENSATION): " + lm135.evaluateProgression(ugWithD1).getStatus());
+        System.out.println("postgraduate B1 + D1 (expect REPEAT_MODULES): " + lm136.evaluateProgression(pgWithD1).getStatus());
     }
 }

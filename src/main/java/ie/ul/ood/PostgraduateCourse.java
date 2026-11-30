@@ -17,6 +17,8 @@ public class PostgraduateCourse extends Course{
      */
     public PostgraduateCourse(String code, String name, int durationYears, Department department, double minimumQca){
         super(code, name, durationYears, department, minimumQca);
+        addRule(new QcaThresholdRule(new QcaCalculator()));
+        addRule(new AllModulesPassedRule());
     }
 
     /**

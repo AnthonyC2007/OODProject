@@ -17,6 +17,8 @@ public class UndergraduateCourse extends Course {
      */
     public UndergraduateCourse(String code, String name, int durationYears, Department department, double minimumQca){
         super(code, name, durationYears, department, minimumQca);
+        addRule(new QcaThresholdRule(new QcaCalculator()));
+        addRule(new CompensationRule(new QcaCalculator()));
     }
     /**
      * Gets the level of the course.
